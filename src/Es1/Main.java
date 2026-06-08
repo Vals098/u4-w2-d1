@@ -20,21 +20,35 @@ public class Main {
         int position;
 
         while (true) {
+//            value
             System.out.println("Inserisci un valore numerico intero:");
             System.out.println("Inserisci 0 per uscire.");
-            value = Integer.parseInt(scanner.nextLine());
-
-            if (value == 0) {
-                break;
+            try {
+                value = Integer.parseInt(scanner.nextLine());
+                if (value == 0) {
+                    break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Inserire un valore numerico!");
+                continue;
             }
+            ;
 
+//           position
             System.out.println("inserisci la posizione nell'array (da 1 a 5):");
             System.out.println("Inserisci 0 per uscire.");
             position = Integer.parseInt(scanner.nextLine());
 
-            if (position == 0) {
-                break;
+            try {
+                position = Integer.parseInt(scanner.nextLine());
+                if (position == 0) {
+                    break;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Inserire un valore numerico!");
+                continue;
             }
+            ;
 
             try {
                 intArray[position - 1] = value;
